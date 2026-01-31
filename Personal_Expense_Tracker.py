@@ -24,7 +24,7 @@ def get_float(prompt: str) -> float: #Get a positive float from input
             print("Invalid amount. Please enter a positive number.")
 
 
-def get_nonempty_str(prompt: str) -> str:
+def get_nonempty_str(prompt: str) -> str: #prompt should be a string (like "Enter description: ")
     #Get a non-empty string.
     while True:
         s = input(prompt).strip()
@@ -36,10 +36,10 @@ def get_nonempty_str(prompt: str) -> str:
 def get_date(prompt: str) -> str:
     #Get a date string in YYYY-MM-DD format.
     while True:
-        s = input(prompt).strip()
+        s = input(prompt).strip()   # s user input
         try:
             # Validate format
-            date_value = datetime.strptime(s, "%Y-%m-%d")   #Take a string and parse it into a date/time.
+            date_value = datetime.strptime(s, "%Y-%m-%d")   # Takes a string and converts it into a datetime object only if the string matches the format
             return date_value.strftime("%Y-%m-%d")
         except ValueError:
             print("Invalid date format. Use YYYY-MM-DD.")
@@ -47,7 +47,7 @@ def get_date(prompt: str) -> str:
 
 def choose_category() -> str:
     print("Choose a category:")
-    for i, category in enumerate(CATEGORIES, start=1):
+    for i, category in enumerate(CATEGORIES, start=1):  # i = number,enumerate Gives index number and give item
         print(f"{i}. {category}")
 
     while True:
@@ -61,9 +61,9 @@ def choose_category() -> str:
             print("Invalid input. Please enter a number.")
 
 
-# Core code
-def add_expense(expenses: list[dict]) -> None:
-    #Add a new expense (stored as a dictionary)
+# Core code functions
+def add_expense(expenses: list[dict]) -> None:  # None means the function doesn't return value
+    #Expenses should be a list, and each item in that list should be a dictionary.
     print("Add Expense")
     amount = get_float("Amount spent: ")
     category = choose_category()
@@ -143,7 +143,7 @@ def delete_expense(expenses: list[dict]) -> None:
 # File save/load
 def save_expenses(expenses: list[dict], filename: str = DATA_FILE) -> None: #Save expenses list to a JSON file.
     try:
-        with open(filename, "w", encoding="utf-8") as f: # Write to a file, utf-8 character encoding
+        with open(filename, "w", encoding="utf-8") as f: # Write mode, utf-8 character encoding, f is file object
             json.dump(expenses, f, ensure_ascii=False)    # Allow non ACSII characters
         print(f"Saved {len(expenses)} expenses to '{filename}'.")
     except OSError as e:    # OSError is a base class for I/O errors (files not found)
@@ -200,5 +200,5 @@ def main() -> None: #Main function
 
 
 
-if __name__ == "__main__":
+if __name__ == "__main__":  # Run main func if python Personal_Expense_Tracker.py   
     main()
